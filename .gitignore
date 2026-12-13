@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+*.ipa
+
+# Antigravity tooling & local links
+.agents/
+Apps Xcode
+Docs
+
+# Privacy & Local Tooling
+AGENTS.md
+GEMINI.md
+gemini.md
+Secrets.xcconfig
+*.ipa

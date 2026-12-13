@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barrio Fantasía iOS — Ligas, Convocatorias y Fantasy en SwiftUI</title>
+  <meta name="description" content="App nativa iOS en Swift 6 y SwiftUI para ligas de fútbol, convocatorias de partido, votaciones 24h, pizarra táctica y gestión Fantasy." />
+  <meta property="og:title" content="Barrio Fantasía iOS — Ligas, Convocatorias y Fantasy en SwiftUI" />
+  <meta property="og:description" content="App nativa iOS en Swift 6 y SwiftUI para ligas de fútbol, convocatorias de partido, votaciones 24h, pizarra táctica y gestión Fantasy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everfolk-studio.github.io/barrio-fantasia-ios/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Barrio Fantasía iOS — Ligas, Convocatorias y Fantasy en SwiftUI" />
+  <meta name="twitter:description" content="App nativa iOS en Swift 6 y SwiftUI para ligas de fútbol, convocatorias de partido, votaciones 24h y gestión Fantasy." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #020617; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .container { max-width: 72rem; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+    @media (min-width: 640px) { .container { padding-left: 1.5rem; padding-right: 1.5rem; } }
+    .header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(30,41,59,0.8); background: rgba(2,6,23,0.88); backdrop-filter: blur(12px); }
+    .header-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-badge { width: 2rem; height: 2rem; border-radius: 0.5rem; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); display: inline-flex; align-items: center; justify-content: center; color: #34d399; font-size: 0.875rem; }
+    .nav { display: none; align-items: center; gap: 1.5rem; font-size: 0.875rem; color: #94a3b8; }
+    .nav a:hover { color: #ffffff; }
+    @media (min-width: 640px) { .nav { display: flex; } }
+    .gh-btn { display: inline-flex; align-items: center; padding: 0.375rem 0.875rem; border-radius: 0.5rem; background: #1e293b; border: 1px solid #334155; font-size: 0.75rem; font-weight: 600; color: #f1f5f9; }
+    .gh-btn:hover { background: #334155; }
+    .hero { border-bottom: 1px solid rgba(30,41,59,0.8); padding: 5rem 0; }
+    .hero-grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 7fr 5fr; } .hero { padding: 7rem 0; } }
+    .pill { display: inline-flex; padding: 0.25rem 0.75rem; border-radius: 9999px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); color: #6ee7b7; font-size: 0.75rem; font-weight: 600; }
+    h1 { margin: 1.25rem 0 0; font-size: 2rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; color: #ffffff; }
+    @media (min-width: 640px) { h1 { font-size: 3rem; } }
+    .lead { margin: 1.25rem 0 0; font-size: 1.0625rem; color: #94a3b8; max-width: 42rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+    .btn-primary { padding: 0.625rem 1.25rem; border-radius: 0.75rem; background: #059669; color: #ffffff; font-size: 0.875rem; font-weight: 600; }
+    .btn-primary:hover { background: #10b981; }
+    .btn-secondary { padding: 0.625rem 1.25rem; border-radius: 0.75rem; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; font-size: 0.875rem; font-weight: 600; }
+    .btn-secondary:hover { background: #1e293b; }
+    .preview-card { border-radius: 1rem; border: 1px solid #1e293b; background: rgba(15,23,42,0.9); overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
+    .preview-bar { padding: 0.75rem 1rem; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; background: #0f172a; }
+    .dots { display: flex; gap: 0.375rem; }
+    .dot { width: 0.625rem; height: 0.625rem; border-radius: 9999px; background: #334155; }
+    .preview-body { padding: 1.25rem; display: grid; gap: 1rem; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .kpi { padding: 0.875rem; border-radius: 0.75rem; background: #020617; border: 1px solid #1e293b; }
+    .kpi-label { margin: 0; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 600; }
+    .kpi-val { margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 700; color: #ffffff; }
+    .kpi-val-green { color: #34d399; }
+    .row-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem; border-radius: 0.75rem; background: rgba(2,6,23,0.7); border: 1px solid rgba(30,41,59,0.8); font-size: 0.75rem; }
+    .badge-ok { padding: 0.25rem 0.625rem; border-radius: 0.375rem; background: rgba(16,185,129,0.15); color: #6ee7b7; font-weight: 600; white-space: nowrap; }
+    .badge-pts { padding: 0.25rem 0.625rem; border-radius: 0.375rem; background: #1e293b; color: #cbd5e1; font-family: ui-monospace, monospace; white-space: nowrap; }
+    .section { padding: 5rem 0; }
+    .section-alt { border-top: 1px solid rgba(30,41,59,0.8); border-bottom: 1px solid rgba(30,41,59,0.8); background: rgba(15,23,42,0.3); padding: 4rem 0; }
+    .cards { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+    @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 1.5rem; border-radius: 1rem; background: rgba(15,23,42,0.6); border: 1px solid #1e293b; }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; color: #ffffff; }
+    .card p { margin: 0; font-size: 0.875rem; color: #94a3b8; }
+    .arch-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 768px) { .arch-grid { grid-template-columns: 1fr 1fr; } }
+    .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; font-size: 0.875rem; color: #cbd5e1; }
+    .check-list li { display: flex; gap: 0.625rem; }
+    .check-mark { color: #34d399; font-weight: 700; }
+    .compile-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+    .copy-btn { padding: 0.5rem 0.875rem; border-radius: 0.5rem; background: #1e293b; border: 1px solid #334155; font-size: 0.75rem; font-weight: 600; color: #e2e8f0; cursor: pointer; }
+    .copy-btn:hover { background: #334155; }
+    .code-box { padding: 1.25rem; border-radius: 1rem; background: #0f172a; border: 1px solid #1e293b; overflow-x: auto; font-size: 0.875rem; color: #6ee7b7; line-height: 1.6; }
+    .footer { border-top: 1px solid rgba(30,41,59,0.8); padding: 2rem 1rem; text-align: center; font-size: 0.75rem; color: #94a3b8; }
+    .footer-links { margin-top: 0.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-links a { color: #6ee7b7; text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">BF</span>
+        <span>Barrio Fantasía iOS</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#compilar">Compilar</a>
+      </nav>
+      <a href="https://github.com/EverFolk-Studio/barrio-fantasia-ios" target="_blank" rel="noreferrer" class="gh-btn">
+        Ver en GitHub
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Swift 6 · SwiftUI · iOS Nativo · Fantasy &amp; Táctica</div>
+        <h1>Tu liga de fútbol entre amigos, con pizarra táctica y Fantasy en el bolsillo.</h1>
+        <p class="lead">Gestiona convocatorias de partido, votaciones ciegas de 24 horas entre compañeros, alineaciones sobre campo táctico y clasificaciones Fantasy desde una experiencia 100 % nativa en SwiftUI.</p>
+        <div class="cta-row">
+          <a href="#compilar" class="btn-primary">Compilar en Xcode</a>
+          <a href="#funciones" class="btn-secondary">Explorar funciones</a>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-bar">
+          <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <span style="font-size:11px;font-family:monospace;color:#64748b;">Jornada 14 · Convocatoria</span>
+        </div>
+        <div class="preview-body">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <p class="kpi-label">Convocados</p>
+              <p class="kpi-val">14 / 14</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Ventana Voto</p>
+              <p class="kpi-val kpi-val-green">24h Activa</p>
+            </div>
+          </div>
+          <div class="row-item">
+            <div>
+              <p style="margin:0;font-weight:600;color:#e2e8f0;">Pizarra Táctica 4-3-3</p>
+              <p style="margin:0;color:#64748b;">Alineación interactiva</p>
+            </div>
+            <span class="badge-ok">Confirmada</span>
+          </div>
+          <div class="row-item">
+            <div>
+              <p style="margin:0;font-weight:600;color:#e2e8f0;">Mercado Fantasy</p>
+              <p style="margin:0;color:#64748b;">Puntuación por rendimiento</p>
+            </div>
+            <span class="badge-pts">+78 pts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones" class="container section">
+    <div>
+      <h2 style="margin:0;font-size:1.75rem;font-weight:700;color:#ffffff;">Todo lo que necesita tu liga</h2>
+      <p style="margin:0.5rem 0 0;color:#94a3b8;max-width:42rem;">Diseñada en Swift 6 para ofrecer fluidez nativa, animaciones táctiles y sincronización instantánea.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Convocatorias en 1 toque</h3><p>Confirma asistencia, gestiona suplencias y visualiza el estado de cada partido antes del pitido inicial.</p></div>
+      <div class="card"><h3>Votaciones 24h entre pares</h3><p>Evalúa el rendimiento de tus compañeros tras cada encuentro con cierre automático a las 24 horas.</p></div>
+      <div class="card"><h3>Campo Táctico Interactivo</h3><p>Coloca dorsales, ajusta sistemas de juego y comparte el once titular con el equipo.</p></div>
+      <div class="card"><h3>Modo Fantasy Integrado</h3><p>Calcula puntos automáticamente según goles, asistencias y valoraciones de la jornada.</p></div>
+      <div class="card"><h3>Estadísticas e Histórico</h3><p>Clasificación, rachas, MVP de la jornada y evolución de cada jugador durante la temporada.</p></div>
+      <div class="card"><h3>Swift 6 Concurrency</h3><p>Arquitectura moderna con aislamiento estricto de actores y rendimiento optimizado en iOS.</p></div>
+    </div>
+  </section>
+
+  <section id="arquitectura" class="section-alt">
+    <div class="container arch-grid">
+      <div>
+        <h2 style="margin:0;font-size:1.5rem;font-weight:700;color:#ffffff;">Diseño nativo Apple HIG</h2>
+        <p style="margin:0.75rem 0 0;font-size:0.875rem;color:#94a3b8;">Construida íntegramente en SwiftUI sin dependencias pesadas de terceros, priorizando legibilidad, contraste y respuesta inmediata.</p>
+      </div>
+      <ul class="check-list">
+        <li><span class="check-mark">✓</span><span>Swift 6 Strict Concurrency y estado reactivo con <code>@Observable</code>.</span></li>
+        <li><span class="check-mark">✓</span><span>Soporte completo de modo oscuro y Dynamic Type.</span></li>
+        <li><span class="check-mark">✓</span><span>Cliente conectado a API REST self-hosted sobre HTTPS.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="compilar" class="container section">
+    <div class="compile-head">
+      <div>
+        <h2 style="margin:0;font-size:1.5rem;font-weight:700;color:#ffffff;">Compilar en local con Xcode</h2>
+        <p style="margin:0.25rem 0 0;font-size:0.875rem;color:#94a3b8;">Clona el repositorio y abre el proyecto en Xcode 16+.</p>
+      </div>
+      <button id="copy-btn" onclick="copyCmd()" class="copy-btn">Copiar comando</button>
+    </div>
+    <pre id="build-cmd" class="code-box">git clone https://github.com/EverFolk-Studio/barrio-fantasia-ios.git
+cd barrio-fantasia-ios
+open *.xcodeproj</pre>
+  </section>
+
+  <footer class="footer">
+    <div>EverFolk Studio · Barrio Fantasía iOS · Swift 6 + SwiftUI</div>
+    <div class="footer-links">
+      <a href="mailto:contact@everfolkstudio.es">Contacto / DMCA (contact@everfolkstudio.es)</a>
+      <a href="https://github.com/EverFolk-Studio/barrio-fantasia-ios/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noreferrer">Política de Privacidad</a>
+      <a href="https://github.com/EverFolk-Studio/barrio-fantasia-ios/blob/main/LICENSE" target="_blank" rel="noreferrer">Licencia MIT</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyCmd() {
+      const el = document.getElementById('build-cmd');
+      const btn = document.getElementById('copy-btn');
+      if (!navigator.clipboard) {
+        btn.textContent = 'Selecciona el bloque';
+        return;
+      }
+      navigator.clipboard.writeText(el.innerText).then(() => {
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar comando'; }, 2000);
+      }).catch(() => {
+        btn.textContent = 'Error al copiar';
+        setTimeout(() => { btn.textContent = 'Copiar comando'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
