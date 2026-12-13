@@ -25,14 +25,33 @@ public struct MatchesView: View {
                     TipView(votingTip)
                         .padding(.horizontal)
 
-                    // Segmented Filter
-                    Picker("Filtro", selection: $viewModel.selectedFilter) {
-                        ForEach(MatchFilter.allCases) { filter in
-                            Text(filter.localizedTitle).tag(filter)
+                    // Horizontal Filter Buttons (no truncation at any Dynamic Type size)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(MatchFilter.allCases) { filter in
+                                Button {
+                                    viewModel.selectedFilter = filter
+                                    HapticManager.shared.impact(.light)
+                                } label: {
+                                    Text(filter.localizedTitle)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(viewModel.selectedFilter == filter ? .white : .primary)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 8)
+                                        .background(
+                                            Capsule()
+                                                .fill(viewModel.selectedFilter == filter
+                                                    ? Color(red: 0.89, green: 0.11, blue: 0.15)
+                                                    : Color(uiColor: .tertiarySystemGroupedBackground))
+                                        )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(filter.localizedTitle)
+                                .accessibilityAddTraits(viewModel.selectedFilter == filter ? .isSelected : [])
+                            }
                         }
+                        .padding(.horizontal)
                     }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal)
 
                     // Matches List
                     let filtered = viewModel.filteredMatches(from: matches)

@@ -77,14 +77,21 @@ public final class LeagueStore {
     }
 
     public func toggleSignup(for match: Match, playerId: String) {
-        if match.signedPlayerIds.contains(playerId) {
-            match.signedPlayerIds.removeAll(where: { $0 == playerId })
+        var updatedIds = match.signedPlayerIds
+        if updatedIds.contains(playerId) {
+            updatedIds.removeAll(where: { $0 == playerId })
             HapticManager.shared.impact(.light)
         } else {
-            match.signedPlayerIds.append(playerId)
+            updatedIds.append(playerId)
             HapticManager.shared.notification(.success)
         }
-        try? context.save()
+        match.signedPlayerIds = updatedIds
+
+        do {
+            try context.save()
+        } catch {
+            assertionFailure("Failed to save signup: \(error)")
+        }
 
         if remote.isConfigured {
             let matchId = match.id
@@ -103,7 +110,8 @@ public final class LeagueStore {
         let existingDescriptor = FetchDescriptor<MatchVote>(
             predicate: #Predicate { $0.matchId == matchId && $0.voterPlayerId == voterPlayerId }
         )
-        if let existingCount = try? context.fetchCount(existingDescriptor), existingCount > 0 {
+        let existingCount = try context.fetchCount(existingDescriptor)
+        if existingCount > 0 {
             throw LeagueStoreError.duplicateVote
         }
 
