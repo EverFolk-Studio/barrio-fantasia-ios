@@ -43,5 +43,5 @@ You maintain full ownership of your data:
 ## 5. Contact & Legal Information (DMCA)
 If you have any questions, privacy inquiries, or DMCA / copyright notices regarding Barrio Fantasía iOS, you can contact **EverFolk Studio** at:
 - **Contact & Support Email:** [contact@everfolkstudio.es](mailto:contact@everfolkstudio.es)
-- **DMCA / Legal Notices:** [contact@everfolkstudio.es](mailto:contact@everfolkstudio.es)
+- **DMCA / Legal Notices:** [copyright@everfolkstudio.es](mailto:copyright@everfolkstudio.es)
 - **Repository:** [https://github.com/EverFolk-Studio/barrio-fantasia-ios](https://github.com/EverFolk-Studio/barrio-fantasia-ios)
