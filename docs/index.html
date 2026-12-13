@@ -61,6 +61,12 @@
     .cards { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
     @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .gallery { display: grid; gap: 1.5rem; margin-top: 2.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+    .shot-card { margin: 0; padding: 0.75rem; border-radius: 1.25rem; background: rgba(15,23,42,0.85); border: 1px solid #1e293b; text-align: center; }
+    .shot-card img { width: 100%; height: auto; display: block; border-radius: 1rem; border: 1px solid #334155; }
+    .shot-card figcaption { margin-top: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: #cbd5e1; }
     .card { padding: 1.5rem; border-radius: 1rem; background: rgba(15,23,42,0.6); border: 1px solid #1e293b; }
     .card h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; color: #ffffff; }
     .card p { margin: 0; font-size: 0.875rem; color: #94a3b8; }
@@ -155,6 +161,31 @@
       <div class="card"><h3>Modo Fantasy Integrado</h3><p>Calcula puntos automáticamente según goles, asistencias y valoraciones de la jornada.</p></div>
       <div class="card"><h3>Estadísticas e Histórico</h3><p>Clasificación, rachas, MVP de la jornada y evolución de cada jugador durante la temporada.</p></div>
       <div class="card"><h3>Swift 6 Concurrency</h3><p>Arquitectura moderna con aislamiento estricto de actores y rendimiento optimizado en iOS.</p></div>
+    </div>
+  </section>
+
+  <section id="capturas" class="container section" style="padding-top:1rem;">
+    <div>
+      <h2 style="margin:0;font-size:1.75rem;font-weight:700;color:#ffffff;">Capturas de la App</h2>
+      <p style="margin:0.5rem 0 0;color:#94a3b8;max-width:42rem;">Explora las pantallas principales de Barrio Fantasía con datos de demostración.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot-card">
+        <img src="screenshots/01.png" alt="Pantalla de Partidos y convocatorias en Barrio Fantasía iOS" loading="lazy">
+        <figcaption>Partidos y Votaciones 24h</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screenshots/02.png" alt="Listado de jugadores con valoraciones y estadísticas en Barrio Fantasía iOS" loading="lazy">
+        <figcaption>Jugadores y Valoraciones</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screenshots/03.png" alt="Clasificación de equipos por puntos y racha en Barrio Fantasía iOS" loading="lazy">
+        <figcaption>Clasificación de Equipos</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screenshots/04.png" alt="Liga Fantasy y tabla de mánagers en Barrio Fantasía iOS" loading="lazy">
+        <figcaption>Liga Fantasy</figcaption>
+      </figure>
     </div>
   </section>
 
