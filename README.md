@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/EverFolk-Studio/barrio-fantasia-ios/main/assets/banner.png" alt="barrio-fantasia-ios" width="100%" />
+</div>
+
 # Barrio de Fantasía (iOS Native)
 
 <p align="center">
