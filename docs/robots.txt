@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://everfolk-studio.github.io/barrio-fantasia-ios/sitemap.xml
+Sitemap: https://barriodefantasia.everfolkstudio.es/sitemap.xml

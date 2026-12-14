@@ -120,10 +120,10 @@ xcodebuild -project BarrioFantasia.xcodeproj \
            clean build
 
 # Run in Spanish
-xcrun simctl launch booted com.barriofantasia.app -AppleLanguages '(es)' -AppleLocale 'es_ES'
+xcrun simctl launch booted es.everfolkstudio.barriodefantasia -AppleLanguages '(es)' -AppleLocale 'es_ES'
 
 # Run in English (or test automatic non-Spanish fallback)
-xcrun simctl launch booted com.barriofantasia.app -AppleLanguages '(en)' -AppleLocale 'en_US'
+xcrun simctl launch booted es.everfolkstudio.barriodefantasia -AppleLanguages '(en)' -AppleLocale 'en_US'
 ```
 
 ---
